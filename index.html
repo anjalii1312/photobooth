@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photobooth</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <h1>PHOTOBOOTH</h1>
+
+    <!--<div class="frame">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" style="display: none"></canvas>
+    </div>-->
+    <div class="box">
+      <div class="frame">
+        <span class="leaf tl">🍀</span>
+        <span class="leaf tr">🍃</span>
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display: none"></canvas>
+        <span class="leaf bl">🍃</span>
+        <span class="leaf br">🍀</span>
+      </div>
+    </div>
+
+    <div class="btn">
+      <!-- <button id="startBtn">Open camera</button> -->
+      <button class="butt" id="snapBtn" disabled>Take photo</button>
+      <button class="butt" id="downloadBtn">Download</button>
+    </div>
+
+    <script>
+      const video = document.getElementById("video");
+      // const startBtn = document.getElementById("startBtn");
+      const snapBtn = document.getElementById("snapBtn");
+
+      (async () => {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+        video.srcObject = stream;
+        snapBtn.disabled = false;
+      })();
+
+      /*startBtn.addEventListener("click", async () => {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+        video.srcObject = stream;
+        snapBtn.disabled = false;
+      });*/
+
+      snapBtn.addEventListener("click", () => {
+        const ctx = canvas.getContext("2d");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0);
+        video.style.display = "none";
+        canvas.style.display = "block";
+      });
+
+      downloadBtn.addEventListener('click', () => {
+  html2canvas(document.querySelector('.box')).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'photo.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+});
+    </script>
+  </body>
+</html>
